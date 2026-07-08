@@ -1,0 +1,14 @@
+.env
+*.env
+!.env.example
+pg_data/
+tmp/
+.claude/
+RELATORIO.md
+
+# Binarios de build
+servidor-csrf
+servidor-csrf.exe
+
+# Artefatos de teste local
+cookies.txt

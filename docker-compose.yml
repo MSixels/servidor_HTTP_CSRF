@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: csrf_postgres
+    restart: unless-stopped
+    # DB_PORT e a porta no host. Dentro da rede do compose o Postgres sempre
+    # escuta na 5432. Ajuste DB_PORT no .env se a 5432 ja estiver ocupada.
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER:-csrf_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-csrf_pass}
+      POSTGRES_DB: ${DB_NAME:-csrf_db}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-csrf_user} -d ${DB_NAME:-csrf_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pg_data:
